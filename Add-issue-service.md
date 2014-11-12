@@ -56,6 +56,17 @@ Your module must expose the following API:
   * `issue`: `Number`
   * `url`:   `String`
 
+#### Additional configuration
+
+You may need to store data in user configuration, as it's done with Github service for OAuth token and API access.
+
+* Prefix your option with service identifier
+* Document your options in [doc/cli/help.config.txt](https://github.com/naholyr/github-todos/blob/master/doc/cli/help.config.txt)
+* Declare your options in [lib/config.js](https://github.com/naholyr/github-todos/blob/master/lib/config.js):
+  * Default values in `module.exports.defaults`
+  * Add to `module.exports.globals` if  they should be global
+  * Add to `module.exports.booleans` the flag-options
+
 ### Test your service
 
 Enable it in a sample repository:
