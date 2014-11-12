@@ -12,6 +12,10 @@ Once you're happy with your implementation, create a new Pull Request and let's 
 
 Your module must expose the following API:
 
+* `meta` is an optional descriptive object with following properties:
+  * `desc` (optional) your service short description
+  * `repo` (optional) expected format of the "repo" option for this service
+  * this object targets human user, and is used to generate output of `github-todos config --services`
 * `connect(configuration, callback)`
   * `configuration` contains user configuration
   * `callback` called with optional `error`
