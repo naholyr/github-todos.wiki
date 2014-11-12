@@ -1,0 +1,71 @@
+Issue services are located in `lib/issue-service`.
+
+### Implement a new issue service
+
+Fork and create a new module `lib/issue-service/<your-service>`.
+
+You should take a look at [lib/issue-service/github.js](https://github.com/naholyr/github-todos/blob/master/lib/issue-service/github.js) for inspiration (particularly user interaction using [Inquirer](https://github.com/SBoudrias/Inquirer.js) for OAuth authentication).
+
+Once you're happy with your implementation, create a new Pull Request and let's all party!
+
+#### Service API
+
+Your module must expose the following API:
+
+* `connect(configuration, callback)`
+  * `configuration` contains user configuration
+  * `callback` called with optional `error`
+* `allIssues(repo, callback)`
+  * `repo` user's "repo" option (same for all other methods)
+  * `callback` called with optional `error` + list of `Issue`s
+* `findIssueByTitle(repo, title, callback)`
+  * `callback` called with optional `error` + found `Issue`
+* `getFileUrl(repo, path, sha, line)`
+  * `path` is project relative path to file
+  * `sha` is the commitish to which we want to generate link (*)
+  * `line` is the target line number (*)
+  * returns the most precise URL available to source file
+* `createIssue(repo, title, body, labels, callback)`
+  * `body` is the text of the issue, in Github-flavored Markdown format
+  * `labels` is an array of String, they should be created if necessary (*)
+  * `callback` called with optional `error` + created `Issue`
+* `commentIssue(repo, id, comment, callback)`
+  * `id` is issue's identifier
+  * `comment` is comment's texte, in Github-flavored Markdown format
+  * `callback` called with optional `error` + created `Comment`
+* `tagIssue(repo, id, label, callback)`
+  * `id` is issue's identifier
+  * `label` is the tag name that should be **added** to issue's labels, this method should not replace but add a new label to the list
+  * `callback` called with optional `error` + updated `Issue`
+* `guessRepoFromUrl(url)`
+  * `url` the git remote url
+  * returns value for "repo" option, or falsey otherwise
+
+(*) obviously only if your service supports this feature
+
+#### Data model
+
+* `Issue`
+  * `type`:   `String` = `"issue"`
+  * `number`: `Number`
+  * `url`:    `String`
+  * `title`:  `String`
+  * `labels`: `Array of String`
+* `Comment`
+  * `type`:  `String` = `"comment"`
+  * `issue`: `Number`
+  * `url`:   `String`
+
+### Test your service
+
+Enable it in a sample repository:
+
+```sh
+github-todos config service <your-service>
+```
+
+Then create commits, and simulate push:
+
+```sh
+DRY_RUN=1 DEBUG=* git push
+```
