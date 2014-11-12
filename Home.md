@@ -1,1 +1,2 @@
-* [[Full Presentation|full-presentation]]
+* [[Full presentation|full-presentation]]
+* [[Compare with Watson|compare-watson]]
