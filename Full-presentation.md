@@ -51,9 +51,9 @@ github-todos _hook --remote origin --range firstCommit..lastCommit
   1. `git stash save --include-untracked` if workspace is dirty
   2. modify source files: `TODO …` → `TODO #X …`
   3. `git add .`
-  4. `git commit -m "[Github-Todos] Inject issue numbers"` (1)
+  4. `git commit -m "[Github-Todos] Inject issue numbers"`
   5. `git stash pop --index` if stashed on step 1
-  6. Ready to let the push go (1)
+  6. Ready to let the push go
 
 
 #### The configuration layer
