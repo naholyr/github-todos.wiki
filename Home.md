@@ -1,3 +1,3 @@
-* [[Full presentation|full-presentation]]
+* [[Full presentation|Full-presentation]]
 * [[Compare with Watson|compare-watson]]
-* [[Add new issue service|add-service]]
+* [[Add new issue service|Add-issue-service]]
