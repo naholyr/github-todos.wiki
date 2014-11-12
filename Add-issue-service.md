@@ -84,3 +84,5 @@ Then create commits, and simulate push:
 ```sh
 DRY_RUN=1 DEBUG=* git push
 ```
+
+Don't forget to check it generates nice user-friendly documentation in `github-todos list-services`, edit your `meta` to tweak it.
