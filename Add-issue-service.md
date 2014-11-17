@@ -41,7 +41,7 @@ Your module must expose the following API (last 2 methods must be synchronous):
   * returns promis of updated `Issue`
 * `guessRepoFromUrl(url)`
   * `url` the git remote url
-  * returns value for "repo" option, or falsey otherwise
+  * returns value (or promise of value) for "repo" option, or falsey otherwise
 * `getFileUrl(client, repo, path, sha, line)`
   * `path` is project relative path to file
   * `sha` is the commitish to which we want to generate link (*)
