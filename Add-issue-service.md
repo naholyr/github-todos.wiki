@@ -17,7 +17,7 @@ Your module must expose the following API (last 2 methods must be synchronous):
 * `meta` is an optional descriptive object with following properties:
   * `desc` (optional) your service short description
   * `repo` (optional) expected format of the "repo" option for this service
-  * this object targets human user, and is used to generate output of `github-todos config --services`
+  * `conf` (optional) list of configuration options that your service relies on (best for credentials storage)
 * `connect(configuration)`
   * `configuration` contains user configuration
   * returns promise of an API client
@@ -69,9 +69,10 @@ You may need to store data in user configuration, as it's done with Github servi
 
 * Prefix your option with service identifier
 * Document your options in [doc/cli/help.config.txt](https://github.com/naholyr/github-todos/blob/master/doc/cli/help.config.txt)
-* Declare your options in [lib/config.js](https://github.com/naholyr/github-todos/blob/master/lib/config.js):
+* Declare your options in your service's `meta.conf`: they will automatically added as non-extra and globals
+* For more fine-grained control you'll have to declare your options in [lib/config.js](https://github.com/naholyr/github-todos/blob/master/lib/config.js):
   * Default values in `module.exports.defaults`
-  * Add to `module.exports.globals` if  they should be global
+  * Add to `module.exports.globals` if they should be global
   * Add to `module.exports.booleans` the flag-options
 
 ### Test your service
