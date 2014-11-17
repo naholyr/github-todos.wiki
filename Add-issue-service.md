@@ -1,3 +1,5 @@
+**IMPORTANT** Since version `2.0.0`, all the API is promise-based.
+
 Issue services are located in `lib/issue-service`.
 
 ### Implement a new issue service
@@ -10,40 +12,41 @@ Once you're happy with your implementation, create a new Pull Request and let's 
 
 #### Service API
 
-Your module must expose the following API:
+Your module must expose the following API (last 2 methods must be synchronous):
 
 * `meta` is an optional descriptive object with following properties:
   * `desc` (optional) your service short description
   * `repo` (optional) expected format of the "repo" option for this service
   * this object targets human user, and is used to generate output of `github-todos config --services`
-* `connect(configuration, callback)`
+* `connect(configuration)`
   * `configuration` contains user configuration
-  * `callback` called with optional `error`
-* `allIssues(repo, callback)`
+  * returns promise of an API client
+* `allIssues(client, repo)`
+  * `client` your API client (got from `connect`)
   * `repo` user's "repo" option (same for all other methods)
-  * `callback` called with optional `error` + list of `Issue`s
-* `findIssueByTitle(repo, title, callback)`
-  * `callback` called with optional `error` + found `Issue`
-* `getFileUrl(repo, path, sha, line)`
+  * returns promise of `Issue`s
+* `findIssueByTitle(client, repo, title)`
+  * returns promise of found `Issue`
+* `createIssue(client, repo, title, body, labels)`
+  * `body` is the text of the issue, in Github-flavored Markdown format
+  * `labels` is an array of String, they should be created if necessary (*)
+  * returns promise of created `Issue`
+* `commentIssue(client, repo, id, comment)`
+  * `id` is issue's identifier
+  * `comment` is comment's texte, in Github-flavored Markdown format
+  * returns promise of created `Comment`
+* `tagIssue(repo, id, label)`
+  * `id` is issue's identifier
+  * `label` is the tag name that should be **added** to issue's labels, this method should not replace but add a new label to the list
+  * returns promis of updated `Issue`
+* `guessRepoFromUrl(url)`
+  * `url` the git remote url
+  * returns value for "repo" option, or falsey otherwise
+* `getFileUrl(client, repo, path, sha, line)`
   * `path` is project relative path to file
   * `sha` is the commitish to which we want to generate link (*)
   * `line` is the target line number (*)
   * returns the most precise URL available to source file
-* `createIssue(repo, title, body, labels, callback)`
-  * `body` is the text of the issue, in Github-flavored Markdown format
-  * `labels` is an array of String, they should be created if necessary (*)
-  * `callback` called with optional `error` + created `Issue`
-* `commentIssue(repo, id, comment, callback)`
-  * `id` is issue's identifier
-  * `comment` is comment's texte, in Github-flavored Markdown format
-  * `callback` called with optional `error` + created `Comment`
-* `tagIssue(repo, id, label, callback)`
-  * `id` is issue's identifier
-  * `label` is the tag name that should be **added** to issue's labels, this method should not replace but add a new label to the list
-  * `callback` called with optional `error` + updated `Issue`
-* `guessRepoFromUrl(url)`
-  * `url` the git remote url
-  * returns value for "repo" option, or falsey otherwise
 
 (*) obviously only if your service supports this feature
 
