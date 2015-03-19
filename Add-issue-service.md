@@ -38,7 +38,11 @@ Your module must expose the following API (last 2 methods must be synchronous):
 * `tagIssue(repo, id, label)`
   * `id` is issue's identifier
   * `label` is the tag name that should be **added** to issue's labels, this method should not replace but add a new label to the list
-  * returns promis of updated `Issue`
+  * returns promise of updated `Issue`
+* (optional) `validateConfig(conf)`
+  * called just before `connect` to validate options
+  * `conf` is the global options object
+  * returns promise of valid configuration
 * `guessRepoFromUrl(url)`
   * `url` the git remote url
   * returns value (or promise of value) for "repo" option, or falsey otherwise
